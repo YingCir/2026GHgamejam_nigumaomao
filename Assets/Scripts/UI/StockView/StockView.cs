@@ -98,7 +98,7 @@ public class StockView : MonoBehaviour
         if (stockController.Money < money) return;
         stockController.BuyStock(money);
         Debug.Log("执行买入");
-        stockController.TheStock = stockController.TheStock;
+       // stockController.TheStock = stockController.TheStock;
         // 在这里写你的买入逻辑，读取 buyStockInput.text
     }
 
@@ -144,39 +144,39 @@ public class StockView : MonoBehaviour
             n *= 10;
             n += s[i] - '0';
         }
-        if (stockController.TheStock.has < n) return;
+        if (stockController.Stock.has < n) return;
         stockController.SellStock(n);
         
         Debug.Log("执行卖出");
-        stockController.TheStock = stockController.TheStock;
+      //  stockController.TheStock = stockController.TheStock;
         // 读取 sellStockInput.text 执行卖出
     }
 
     // 卖出25%
     void OnSell25Percent()
     {
-        sellStockInput.text = (stockController.TheStock.has / 4).ToString("F0");
+        sellStockInput.text = (stockController.Stock.has / 4).ToString("F0");
         Debug.Log("选择卖出25%");
     }
 
     // 卖出50%
     void OnSell50Percent()
     {
-        sellStockInput.text = (stockController.TheStock.has / 2).ToString("F0");
+        sellStockInput.text = (stockController.Stock.has / 2).ToString("F0");
         Debug.Log("选择卖出50%");
     }
 
     // 卖出75%
     void OnSell75Percent()
     {
-        sellStockInput.text = (3*stockController.TheStock.has / 4).ToString("F0");
+        sellStockInput.text = (3*stockController.Stock.has / 4).ToString("F0");
         Debug.Log("选择卖出75%");
     }
 
     // 卖出100%（全部持仓）
     void OnSell100Percent()
     {
-        sellStockInput.text = (stockController.TheStock.has ).ToString("F0");
+        sellStockInput.text = (stockController.Stock.has ).ToString("F0");
         Debug.Log("选择卖出100%");
     }
     #endregion
@@ -191,7 +191,7 @@ public class StockView : MonoBehaviour
     void UpdateUI()
     {
         
-        Stock stock = stockController.TheStock;
+        Stock stock = stockController.Stock;
         decimal money = stockController.Money;
         stockValue.text = '¥'+(stock.price * stock.has).ToString("F2");
         availableMoney.text = '¥' + (money).ToString("F2");

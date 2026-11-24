@@ -10,6 +10,7 @@ public class StockController : MonoBehaviour
     public static event UnityAction OnInit;
     public event UnityAction<decimal> OnMoneyChanged;
     public event UnityAction<Stock> OnStockChanged;
+    //public event UnityAction<int> OnStockSetted;
 
     // ========== 转发变量/属性 ==========
     public decimal Money
@@ -17,10 +18,10 @@ public class StockController : MonoBehaviour
         get => playerModel.Money;
         set => playerModel.Money = value;
     }
-    public Stock TheStock
+    public Stock Stock
     {
-        get => playerModel.TheStock;
-        set => playerModel.TheStock = value;
+        get => playerModel.Stock;
+        set => playerModel.Stock = value;
     }
 
     private PlayerModel playerModel;
@@ -34,7 +35,7 @@ public class StockController : MonoBehaviour
         }
         Instance = this;
         playerModel = new PlayerModel();
-        playerModel.TheStock = new Stock();
+        playerModel.Stock = new Stock();
 
         // 绑定：Model的事件触发时，调用Controller的转发广播
         playerModel.OnMoneyChanged += OnModelMoneyChanged;
@@ -74,22 +75,23 @@ public class StockController : MonoBehaviour
     }
     public void BuyStock(decimal money)
     {
-        Stock stock = playerModel.TheStock;
+        Stock stock = playerModel.Stock;
         if (money < stock.price)
         {
             Debug.Log("你给的钱不够买入一股 ");
             return;
         }
-        int buy= (int)(money / playerModel.TheStock.price); //可以买多少股
+        int buy= (int)(money / playerModel.Stock.price); //可以买多少股
         stock.has += buy;
         stock.initial+= buy * stock.price;
         playerModel.Money -= buy * stock.price;
+        OnModelStockChanged(stock);
         return;
 
     }
     public void SellStock(int n)
     {
-        Stock stock = playerModel.TheStock;
+        Stock stock = playerModel.Stock;
         if (stock.has < n)
         {
             Debug.Log("你没有这么多股票   >:(");
@@ -99,10 +101,23 @@ public class StockController : MonoBehaviour
         stock.has -= n;
         stock.initial -= n * stock.price;
         if (stock.initial < 0) stock.initial = 0;
+        OnModelStockChanged(stock);
         return;
     }
     public void ApplyPriceChangePercent(float percent)
     {
-        TheStock.ApplyPriceChangePercent(percent);
+        Stock.ApplyPriceChangePercent(percent);
+        OnModelStockChanged(playerModel.Stock);
+    }
+    public void SettleDay(decimal money)
+    {
+        SellStock(playerModel.Stock.has);
+        playerModel.Money -= money;
+        OnModelStockChanged(playerModel.Stock);
+    }
+    public void StartNewDay()
+    {
+        Stock.StartNewDay();
+        OnModelStockChanged(playerModel.Stock);
     }
 }

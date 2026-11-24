@@ -8,6 +8,7 @@ public class StockDebug : MonoBehaviour
 {
     public Button addButton;
     public Button priceButton;
+    public Button 结算;
 
     public int money = 100;
     public float p = 1.1f;
@@ -18,6 +19,7 @@ public class StockDebug : MonoBehaviour
         s = StockController.Instance;
         addButton.onClick.AddListener(mon);
         priceButton.onClick.AddListener(pre);
+        结算.onClick.AddListener(star);
     }
 
     // Update is called once per frame
@@ -27,7 +29,12 @@ public class StockDebug : MonoBehaviour
     }
     void pre()
     {
-        s.TheStock.ApplyPriceChangePercent(p);
-        s.TheStock=s.TheStock;
+        s.ApplyPriceChangePercent(p);
+        //s.TheStock=s.TheStock;
+    }
+    void star()
+    {
+        s.SettleDay(money);
+        s.StartNewDay();
     }
 }

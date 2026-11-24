@@ -22,7 +22,7 @@ public class PlayerModel
         }
     }
 
-    public Stock TheStock
+    public Stock Stock
     {
         get 
         {
