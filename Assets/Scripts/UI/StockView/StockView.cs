@@ -1,0 +1,224 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using Button = UnityEngine.UI.Button;
+
+public class StockView : MonoBehaviour
+{
+    public StockController stockController; 
+    // 买入数量输入框
+    public TMP_InputField buyStockInput;
+    // 卖出数量输入框
+    public TMP_InputField sellStockInput;
+
+    // 买入按钮
+    public Button buyButton;
+    // 买入25%按钮
+    public Button buyChose25Button;
+    // 买入50%按钮
+    public Button buyChose50Button;
+    // 买入75%按钮
+    public Button buyChose75Button;
+    // 买入100%按钮（全部买入）
+    public Button buyChose100Button;
+
+    // 卖出按钮
+    public Button sellButton;
+    // 卖出25%按钮
+    public Button sellChose25Button;
+    // 卖出50%按钮
+    public Button sellChose50Button;
+    // 卖出75%按钮
+    public Button sellChose75Button;
+    // 卖出100%按钮（全部卖出）
+    public Button sellChose100Button;
+
+    // 股票总价值文本
+    public TMP_Text stockValue;
+    // 可用现金文本
+    public TMP_Text availableMoney;
+    // 总资产文本
+    public TMP_Text totalValue;
+    // 投入本金文本
+    public TMP_Text initialCapital;
+    // 累计盈亏文本（P&L = Profit & Loss）
+    public TMP_Text cumulativePL;
+    // 当前股价
+    public TMP_Text valuePreStock;
+    // 持股
+    public TMP_Text hasStock;
+
+    void Start()
+    {
+
+
+        StockController.OnInit += InitStockController;
+
+        // ====== 绑定买入相关按钮 ======
+        buyButton.onClick.AddListener(OnBuyClick);
+        buyChose25Button.onClick.AddListener(OnBuy25Percent);
+        buyChose50Button.onClick.AddListener(OnBuy50Percent);
+        buyChose75Button.onClick.AddListener(OnBuy75Percent);
+        buyChose100Button.onClick.AddListener(OnBuy100Percent);
+
+        // ====== 绑定卖出相关按钮 ======
+        sellButton.onClick.AddListener(OnSellClick);
+        sellChose25Button.onClick.AddListener(OnSell25Percent);
+        sellChose50Button.onClick.AddListener(OnSell50Percent);
+        sellChose75Button.onClick.AddListener(OnSell75Percent);
+        sellChose100Button.onClick.AddListener(OnSell100Percent);
+        InitStockController();
+
+
+
+
+    }
+    void InitStockController()
+    {
+        print("我收到");
+        stockController = StockController.Instance;
+        stockController.OnMoneyChanged += UpdateUI;
+        stockController.OnStockChanged += UpdateUI;
+        UpdateUI();
+    }
+
+    #region 买入按钮回调
+    // 确认买入
+    void OnBuyClick()
+    {
+        print(stockController);
+        decimal money = 0;
+        string s = buyStockInput.text;
+        for (int i=0;i< s.Length; i++)
+        {
+            if (s[i] < '0' || s[i] > '9') return;
+            money *= 10;
+            money += s[i] - '0';
+        }
+        if (stockController.Money < money) return;
+        stockController.BuyStock(money);
+        Debug.Log("执行买入");
+       // stockController.TheStock = stockController.TheStock;
+        // 在这里写你的买入逻辑，读取 buyStockInput.text
+    }
+
+    // 买入25%
+    void OnBuy25Percent()
+    {
+        buyStockInput.text=(stockController.Money / 4).ToString("F0");
+        Debug.Log("选择买入25%");
+        // 这里计算25%可买数量，赋值给 buyStockInput.text
+    }
+
+    // 买入50%
+    void OnBuy50Percent()
+    {
+        buyStockInput.text = (stockController.Money /2).ToString("F0");
+        Debug.Log("选择买入50%");
+    }
+
+    // 买入75%
+    void OnBuy75Percent()
+    {
+        buyStockInput.text = (3*stockController.Money / 4).ToString("F0");
+        Debug.Log("选择买入75%");
+    }
+
+    // 买入100%（满仓可买）
+    void OnBuy100Percent()
+    {
+        buyStockInput.text = ( stockController.Money ).ToString("F0");
+        Debug.Log("选择买入100%");
+    }
+    #endregion
+
+    #region 卖出按钮回调
+    // 确认卖出
+    void OnSellClick()
+    {
+        int n = 0;
+        string s = sellStockInput.text;
+        for (int i = 0; i < s.Length; i++)
+        {
+            if (s[i] < '0' || s[i] > '9') return;
+            n *= 10;
+            n += s[i] - '0';
+        }
+        if (stockController.Stock.has < n) return;
+        stockController.SellStock(n);
+        
+        Debug.Log("执行卖出");
+      //  stockController.TheStock = stockController.TheStock;
+        // 读取 sellStockInput.text 执行卖出
+    }
+
+    // 卖出25%
+    void OnSell25Percent()
+    {
+        sellStockInput.text = (stockController.Stock.has / 4).ToString("F0");
+        Debug.Log("选择卖出25%");
+    }
+
+    // 卖出50%
+    void OnSell50Percent()
+    {
+        sellStockInput.text = (stockController.Stock.has / 2).ToString("F0");
+        Debug.Log("选择卖出50%");
+    }
+
+    // 卖出75%
+    void OnSell75Percent()
+    {
+        sellStockInput.text = (3*stockController.Stock.has / 4).ToString("F0");
+        Debug.Log("选择卖出75%");
+    }
+
+    // 卖出100%（全部持仓）
+    void OnSell100Percent()
+    {
+        sellStockInput.text = (stockController.Stock.has ).ToString("F0");
+        Debug.Log("选择卖出100%");
+    }
+    #endregion
+    void UpdateUI(decimal money)
+    {
+        UpdateUI();
+    }
+    void UpdateUI(Stock stock)
+    {
+        UpdateUI();
+    }
+    void UpdateUI()
+    {
+        
+        Stock stock = stockController.Stock;
+        decimal money = stockController.Money;
+        stockValue.text = '¥'+(stock.price * stock.has).ToString("F2");
+        availableMoney.text = '¥' + (money).ToString("F2");
+        totalValue.text= '¥' + (stock.price * stock.has+money).ToString("F2");
+        initialCapital.text = '¥' + (stock.initial).ToString("F2");
+        cumulativePL.text= '¥' + (stock.price * stock.has - stock.initial).ToString("F2");
+        valuePreStock.text="目前每股 "+ '¥' + (stock.price).ToString("F2")+ "  | 目前持股 "+ (stock.has).ToString();
+       // stockController.TheStock = stockController.TheStock;
+        // valuePreStock.text = '¥' + (stock.price ).ToString("F2");
+    }
+    /*
+     
+     
+    // 股票总价值文本
+    public TMP_Text stockValue;
+    // 可用现金文本
+    public TMP_Text availableMoney;
+    // 总资产文本
+    public TMP_Text totalValue;
+    // 投入本金文本
+    public TMP_Text initialCapital;
+    // 累计盈亏文本（P&L = Profit & Loss）
+    public TMP_Text cumulativePL;
+     */
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
