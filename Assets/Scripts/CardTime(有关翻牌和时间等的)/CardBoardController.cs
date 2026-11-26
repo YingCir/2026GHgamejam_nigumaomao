@@ -1,0 +1,224 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// 确保挂载该脚本的对象同时具有时间控制器
+[RequireComponent(typeof(TimeController))]
+public class CardBoardController : MonoBehaviour
+{
+    // 牌阵大小，3 表示生成 3×3 的牌阵
+    [Header("Board Settings")]
+    [SerializeField] private int boardSize = 3;
+
+    // 放置所有卡牌的 UI 容器
+    [SerializeField] private RectTransform gridParent;
+
+    // 卡牌按钮预制体
+    [SerializeField] private Button cardButtonPrefab;
+
+    // 测试用涨跌幅，正式版本需要接入概率系统
+    [Header("Temporary Test Results")]
+    [SerializeField]
+    private float[] testPercents =
+        { 10f, -5f, 0f, 8f, -10f };
+
+    // 时间控制器
+    private TimeController timeController;
+
+    // 保存生成的所有卡牌按钮
+    private readonly List<Button> buttons = new List<Button>();
+
+    // 记录每张牌是否已经翻开
+    private bool[] revealed;
+
+    // 是否禁止继续翻牌
+    private bool locked;
+
+    // 是否已经发送结束当天请求
+    private bool dayEndSent;
+
+    // 牌阵是否完成初始化
+    private bool boardInitialized;
+
+    // 翻牌成功事件，向其他系统发送涨跌百分比
+    [SerializeField] private MarketEventController marketEvents;
+    public event Action<float> CardRevealed;
+
+    // 结束当天事件
+    public event Action DayEndRequested;
+
+    // 获取同一对象上的时间控制器
+    private void Awake()
+    {
+        timeController = GetComponent<TimeController>();
+    }
+
+    // 游戏开始时初始化牌阵
+    private void Start()
+    {
+        if (!boardInitialized) ResetBoard();
+    }
+
+    // 重新生成牌阵，用于开始新的一天
+    public void ResetBoard()
+    {
+        // 检查必要的组件和预制体是否已经绑定
+        if (gridParent == null || cardButtonPrefab == null ||
+            timeController == null)
+        {
+            Debug.LogError("CardBoard: missing references.");
+            return;
+        }
+
+        // 重置牌阵状态
+        boardInitialized = true;
+        locked = false;
+        dayEndSent = false;
+
+        // 删除之前生成的卡牌
+        foreach (Button b in buttons)
+        {
+            if (b == null) continue;
+
+            b.gameObject.SetActive(false);
+            Destroy(b.gameObject);
+        }
+
+        buttons.Clear();
+
+        // 根据牌阵大小创建翻牌状态数组
+        int n = Mathf.Max(1, boardSize);
+        revealed = new bool[n * n];
+
+        // 获取网格布局组件
+        GridLayoutGroup layout =
+            gridParent.GetComponent<GridLayoutGroup>();
+
+        if (layout != null)
+        {
+            // 设置固定列数
+            layout.constraint =
+                GridLayoutGroup.Constraint.FixedColumnCount;
+
+            layout.constraintCount = n;
+
+            // 计算每张卡牌可以使用的宽度和高度
+            float w = gridParent.rect.width -
+                layout.padding.horizontal - (n - 1) * layout.spacing.x;
+
+            float h = gridParent.rect.height -
+                layout.padding.vertical - (n - 1) * layout.spacing.y;
+
+            // 根据容器大小自动调整卡牌尺寸
+            float cell = Mathf.Max(1f, Mathf.Min(w / n, h / n));
+
+            layout.cellSize = new Vector2(cell, cell);
+        }
+
+        // 生成 n×n 张卡牌
+        for (int i = 0; i < revealed.Length; i++)
+        {
+            // 保存当前卡牌编号
+            int index = i;
+
+            // 根据预制体创建卡牌按钮
+            Button b = Instantiate(cardButtonPrefab, gridParent);
+
+            // 获取卡牌上的文字
+            TMP_Text label = b.GetComponentInChildren<TMP_Text>();
+
+            // 未翻开的卡牌显示问号
+            if (label != null) label.text = "?";
+
+            // 允许玩家点击
+            b.interactable = true;
+
+            // 为每张卡牌绑定对应的翻牌方法
+            b.onClick.AddListener(() => RevealCard(index));
+
+            // 将卡牌保存到按钮列表
+            buttons.Add(b);
+        }
+    }
+
+    // 玩家点击卡牌后执行
+    private void RevealCard(int index)
+    {
+        // 检查牌阵是否锁定、编号是否有效、卡牌是否翻开
+        if (locked || revealed == null ||
+            index < 0 || index >= revealed.Length || revealed[index])
+            return;
+
+        if (timeController.Remaining < 1)
+        {
+            RequestEndDay();
+            return;
+        }
+
+        // 使用点击瞬间的市场参数。扣时期间的节点切换只影响后续牌。
+        float percent = 0f;
+        if (marketEvents && marketEvents.isActiveAndEnabled)
+            percent = marketEvents.RollPercent();
+        else if (testPercents != null && testPercents.Length > 0)
+            percent = testPercents[UnityEngine.Random.Range(0, testPercents.Length)];
+        if (!timeController.TrySpend(1)) return;
+        revealed[index] = true;
+
+        // 获取当前点击的卡牌
+        Button b = buttons[index];
+
+        // 已翻开的卡牌禁止再次点击
+        b.interactable = false;
+
+        // 将问号替换为涨跌百分比
+        TMP_Text label = b.GetComponentInChildren<TMP_Text>();
+
+        if (label != null) label.text = FormatPercent(percent);
+
+        // 通知其他系统本次翻牌的涨跌结果
+        CardRevealed?.Invoke(percent);
+        if (marketEvents && marketEvents.isActiveAndEnabled)
+            marketEvents.AfterSuccessfulFlip();
+
+        // 在 Unity Console 输出翻牌日志
+        Debug.Log("Card revealed: " + FormatPercent(percent));
+
+        // 先通知股票涨跌，再通知日终
+        if (timeController.Remaining == 0) RequestEndDay();
+    }
+
+    // 将涨跌数值转换为百分比文字
+    private static string FormatPercent(float p)
+    {
+        return p > 0 ? $"+{p:0.#}%" : $"{p:0.#}%";
+    }
+
+    // 锁定牌阵，禁止继续翻牌
+    public void LockBoard()
+    {
+        locked = true;
+
+        // 禁用所有卡牌按钮
+        foreach (Button b in buttons)
+            if (b != null) b.interactable = false;
+    }
+
+    // 请求结束当天
+    public void RequestEndDay()
+    {
+        // 防止重复发送结束请求
+        if (dayEndSent) return;
+
+        dayEndSent = true;
+
+        // 先锁定所有卡牌
+        LockBoard();
+
+        // 通知其他系统执行每日结算
+        DayEndRequested?.Invoke();
+
+        Debug.Log("Day end requested.");
+    }
+}

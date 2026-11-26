@@ -65,7 +65,7 @@ MonoBehaviour:
   m_AtlasTextures:
   - {fileID: 7912517501725776608}
   m_AtlasTextureIndex: 0
-  m_IsMultiAtlasTexturesEnabled: 0
+  m_IsMultiAtlasTexturesEnabled: 1
   m_GetFontFeatures: 1
   m_ClearDynamicDataOnBuild: 1
   m_AtlasWidth: 1024
@@ -80,7 +80,45 @@ MonoBehaviour:
     m_Height: 1023
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
-    m_LigatureSubstitutionRecords: []
+    m_LigatureSubstitutionRecords:
+    - m_ComponentGlyphIDs: 1100000083440000u
+      m_LigatureGlyphID: 1954
+    - m_ComponentGlyphIDs: 1300000011000000bd390000u
+      m_LigatureGlyphID: 2109
+    - m_ComponentGlyphIDs: 130000001100000083440000u
+      m_LigatureGlyphID: 1974
+    - m_ComponentGlyphIDs: 1300000012000000bd390000u
+      m_LigatureGlyphID: 2110
+    - m_ComponentGlyphIDs: 130000001200000083440000u
+      m_LigatureGlyphID: 1975
+    - m_ComponentGlyphIDs: 1300000013000000bd390000u
+      m_LigatureGlyphID: 2111
+    - m_ComponentGlyphIDs: 130000001300000083440000u
+      m_LigatureGlyphID: 1976
+    - m_ComponentGlyphIDs: 1300000014000000bd390000u
+      m_LigatureGlyphID: 2112
+    - m_ComponentGlyphIDs: 130000001400000083440000u
+      m_LigatureGlyphID: 1977
+    - m_ComponentGlyphIDs: 1300000015000000bd390000u
+      m_LigatureGlyphID: 2113
+    - m_ComponentGlyphIDs: 130000001500000083440000u
+      m_LigatureGlyphID: 1978
+    - m_ComponentGlyphIDs: 1300000016000000bd390000u
+      m_LigatureGlyphID: 2114
+    - m_ComponentGlyphIDs: 1300000017000000bd390000u
+      m_LigatureGlyphID: 2115
+    - m_ComponentGlyphIDs: 1300000018000000bd390000u
+      m_LigatureGlyphID: 2116
+    - m_ComponentGlyphIDs: 1300000019000000bd390000u
+      m_LigatureGlyphID: 2117
+    - m_ComponentGlyphIDs: 130000001a000000bd390000u
+      m_LigatureGlyphID: 2118
+    - m_ComponentGlyphIDs: 13000000bd390000u
+      m_LigatureGlyphID: 2091
+    - m_ComponentGlyphIDs: 13000000de3a0000u
+      m_LigatureGlyphID: 1804
+    - m_ComponentGlyphIDs: 1300000083440000u
+      m_LigatureGlyphID: 1956
     m_GlyphPairAdjustmentRecords: []
     m_MarkToBaseAdjustmentRecords: []
     m_MarkToMarkAdjustmentRecords: []
@@ -214,9 +252,9 @@ Material:
     - _OutlineWidth: 0
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
-    - _ScaleRatioA: 1
-    - _ScaleRatioB: 1
-    - _ScaleRatioC: 1
+    - _ScaleRatioA: 0.9
+    - _ScaleRatioB: 0.73125
+    - _ScaleRatioC: 0.73125
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -290,7 +328,7 @@ Texture2D:
   m_ColorSpace: 1
   m_PlatformBlob: 
   image data: 1
-  _typelessdata: cd
+  _typelessdata: 00
   m_StreamData:
     serializedVersion: 2
     offset: 0
