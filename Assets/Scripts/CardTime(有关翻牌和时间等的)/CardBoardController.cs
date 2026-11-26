@@ -43,6 +43,7 @@ public class CardBoardController : MonoBehaviour
     private bool boardInitialized;
 
     // 翻牌成功事件，向其他系统发送涨跌百分比
+    [SerializeField] private MarketEventController marketEvents;
     public event Action<float> CardRevealed;
 
     // 结束当天事件
@@ -150,27 +151,20 @@ public class CardBoardController : MonoBehaviour
             index < 0 || index >= revealed.Length || revealed[index])
             return;
 
-        // 尝试消耗 1 格时间
-        if (!timeController.TrySpend(1))
+        if (timeController.Remaining < 1)
         {
-            // 时间耗尽时请求结束当天
-            if (timeController.Remaining == 0) RequestEndDay();
-
+            RequestEndDay();
             return;
         }
 
-        // 标记当前卡牌已经翻开
-        revealed[index] = true;
-
+        // 使用点击瞬间的市场参数。扣时期间的节点切换只影响后续牌。
         float percent = 0f;
-
-        // 从测试数组中随机抽取涨跌百分比
-        if (testPercents != null && testPercents.Length > 0)
-        {
-            int pick = UnityEngine.Random.Range(0, testPercents.Length);
-
-            percent = testPercents[pick];
-        }
+        if (marketEvents && marketEvents.isActiveAndEnabled)
+            percent = marketEvents.RollPercent();
+        else if (testPercents != null && testPercents.Length > 0)
+            percent = testPercents[UnityEngine.Random.Range(0, testPercents.Length)];
+        if (!timeController.TrySpend(1)) return;
+        revealed[index] = true;
 
         // 获取当前点击的卡牌
         Button b = buttons[index];
@@ -185,6 +179,8 @@ public class CardBoardController : MonoBehaviour
 
         // 通知其他系统本次翻牌的涨跌结果
         CardRevealed?.Invoke(percent);
+        if (marketEvents && marketEvents.isActiveAndEnabled)
+            marketEvents.AfterSuccessfulFlip();
 
         // 在 Unity Console 输出翻牌日志
         Debug.Log("Card revealed: " + FormatPercent(percent));
