@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class GameRoot : MonoBehaviour
 {
+    PlayerModel playerModel;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        
+        playerModel = new PlayerModel();
+        playerModel.Stock = new Stock();
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        StockController.Instance.InitPlayerModel(playerModel);
+        WorkController.Instance.InitPlayerModel(playerModel);
     }
+
+
 }

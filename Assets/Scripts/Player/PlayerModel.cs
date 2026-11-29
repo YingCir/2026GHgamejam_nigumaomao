@@ -6,9 +6,12 @@ public class PlayerModel
 {
     public event UnityAction<decimal> OnMoneyChanged;
     public event UnityAction<Stock> OnStockChanged;
+    public event UnityAction OnWorkCountChanged;
 
     decimal money = 0;
     Stock stock;
+    public const int maxWorkCount = 3;
+    int workCount = maxWorkCount;
 
     public decimal Money
     {
@@ -33,6 +36,19 @@ public class PlayerModel
         {
             stock = value;
             OnStockChanged?.Invoke(stock);
+        }
+    }
+    public int WorkCount
+    {
+        get
+        {
+
+            return workCount;
+        }
+        set
+        {
+            workCount = value;
+            OnWorkCountChanged?.Invoke();
         }
     }
 }

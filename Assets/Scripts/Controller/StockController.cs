@@ -34,19 +34,23 @@ public class StockController : MonoBehaviour
             return;
         }
         Instance = this;
-        playerModel = new PlayerModel();
-        playerModel.Stock = new Stock();
+        
 
         // 绑定：Model的事件触发时，调用Controller的转发广播
-        playerModel.OnMoneyChanged += OnModelMoneyChanged;
-        playerModel.OnStockChanged += OnModelStockChanged;
-        OnInit?.Invoke();
-        print("我已初始化");
+        
     }
 
     void Start()
     {
         
+    }
+    public void InitPlayerModel(PlayerModel model)
+    {
+        playerModel = model;
+        playerModel.OnMoneyChanged += OnModelMoneyChanged;
+        playerModel.OnStockChanged += OnModelStockChanged;
+        OnInit?.Invoke();
+        print("我已初始化");
     }
 
     private void OnDestroy()
@@ -118,6 +122,7 @@ public class StockController : MonoBehaviour
     public void StartNewDay()
     {
         Stock.StartNewDay();
+        playerModel.WorkCount = PlayerModel.maxWorkCount;
         OnModelStockChanged(playerModel.Stock);
     }
 }
