@@ -45,12 +45,14 @@ public class WorkController : MonoBehaviour
         
     }
 
-    public void Work()
+    public bool Work()
     {
         if (WorkCount > 0 && TimeController.Instance.TrySpend(1))
         {
             playerModel.Money += 10000;
             WorkCount--;
+            return true;
         }
+        return false;
     }
 }

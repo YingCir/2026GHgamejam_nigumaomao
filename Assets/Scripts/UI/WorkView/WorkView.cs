@@ -6,7 +6,8 @@ using Button = UnityEngine.UI.Button;
 public class WorkView : MonoBehaviour
 {
     public Button workButton;
-    public Panel workPanel;
+    public GameObject workPanel;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,8 +21,13 @@ public class WorkView : MonoBehaviour
     }
     void OnWorkButtonClicked()
     {
+        if (WorkController.Instance.Work())
+        {
+            workPanel.SetActive(true);
+            workPanel.GetComponent<WorkPanel>().Work();
+        }
+
         
-        WorkController.Instance.Work();
  
     }
 }
