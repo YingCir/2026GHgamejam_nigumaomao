@@ -49,8 +49,14 @@ public class BackpackController : MonoBehaviour
     }
     public bool AddItem(BackpackItems items)
     {
-        print(items);
+        //print(items);
+        item.count = 1;
         Backpack.Add(items);
+        for(int i = 0;i<Backpack.Count;i++)
+        {
+            //BackpackItems item = ;
+            print($"{i}  cout  {Backpack[i].count}       name  {Backpack[i].itemData.itemName}");
+        }
         return false;
     }
     public BackpackItems GetItemData(int i)

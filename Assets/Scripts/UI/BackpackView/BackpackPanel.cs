@@ -69,15 +69,17 @@ public class BackpackPanel : MonoBehaviour
         for (int i=0;i<Mathf.Max(itemButtonList.Count, BackpackController.Instance.Backpack.Count);i++)
         {
 
-            BackpackItems items = BackpackController.Instance.GetItemData(i);
-            //print(itemButtonList.Count);
+            BackpackItems items = new BackpackItems();
+            items.itemData = BackpackController.Instance.GetItemData(i).itemData;
+            items.count = BackpackController.Instance.GetItemData(i).count;
+            print($"{i}  cout  {items.count}       name  {items.itemData.itemName}");
             if (i >= itemButtonList.Count)
             {
                 BackpackItems newitems= Instantiate(itemButton, view.transform);
                 itemButtonList.Add(newitems);
             }
             //print(itemButtonList.Count.ToString() + "  " + i.ToString());
-            if(items==null)
+            if(items.itemData==null)
             {
                 itemButtonList[i].gameObject.SetActive(false);
                 continue;

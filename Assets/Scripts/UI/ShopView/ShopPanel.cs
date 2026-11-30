@@ -66,6 +66,13 @@ public class ShopPanel : MonoBehaviour
                 ShopItems newitems = Instantiate(itemButton, view);
                 ShopItemsList.Add(newitems);
             }
+            for (int i = 0; i < ShopController.Instance.ShopItemsNum; i++)
+            {
+                int rad = Random.Range(0, 2);
+
+                ShopItemsList[i].itemData = ItemsDic.Instance.itemsList[rad];
+            }
+            ShopController.Instance.UpdateItemButton();
         }
         else
         {

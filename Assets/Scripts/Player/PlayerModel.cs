@@ -91,7 +91,7 @@ public class PlayerModel
     public void ItemSubtract(string id)
     {
         BackpackItems dicItem = GetItem(id);
-        Debug.Log($"使用之前的 {dicItem.itemData.itemName} ,的数量为 {dicItem.count}");
+       // Debug.Log($"使用之前的 {dicItem.itemData.itemName} ,的数量为 {dicItem.count}");
         if (dicItem == null || dicItem.count <= 0)
         {
             backpack.Remove(dicItem);

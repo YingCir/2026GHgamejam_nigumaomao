@@ -22,7 +22,7 @@ public class ShopItems : MonoBehaviour
 
     public void UpdateSelf()
     {
-        print(itemTexture);
+       // print(itemTexture);
         if (itemData != null && itemData.icon != null) itemTexture.sprite = itemData.icon;
         else itemTexture.sprite = null;
 
@@ -31,8 +31,8 @@ public class ShopItems : MonoBehaviour
     //void 
     void itemButtonClicked()
     {
-        print("我被点了QAQ");
-        print(itemData);
+        //print("我被点了QAQ");
+        //print(itemData);
         UpdateSelf();
         ShopController.Instance.UpdateItemDes(this);
     }
