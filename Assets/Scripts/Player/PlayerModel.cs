@@ -7,12 +7,27 @@ public class PlayerModel
     public event UnityAction<decimal> OnMoneyChanged;
     public event UnityAction<Stock> OnStockChanged;
     public event UnityAction OnWorkCountChanged;
+    public event UnityAction OnBackpackCapacityChanged;
+    public event UnityAction OnBackpackChanged;
 
     decimal money = 0;
     Stock stock;
     public const int maxWorkCount = 3;
+    public const int DefaultCapacity = 10;
     int workCount = maxWorkCount;
-
+    int backpackCapacity= DefaultCapacity;
+    List<BackpackItems> backpack = new List<BackpackItems>();
+    public int BackpackCapacity
+    {
+        get { return backpackCapacity; }
+        set
+        {
+            if (backpackCapacity == value)
+                return;
+            backpackCapacity = value;
+            OnBackpackCapacityChanged?.Invoke();
+        }
+    }
     public decimal Money
     {
         get { return money; }
@@ -49,6 +64,18 @@ public class PlayerModel
         {
             workCount = value;
             OnWorkCountChanged?.Invoke();
+        }
+    }
+    public List<BackpackItems> Backpack
+    {
+        get
+        {
+            return backpack;
+        }
+        set
+        {
+            backpack = value;
+            OnBackpackChanged?.Invoke();
         }
     }
 }

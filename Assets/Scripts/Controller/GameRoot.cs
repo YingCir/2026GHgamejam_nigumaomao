@@ -14,6 +14,7 @@ public class GameRoot : MonoBehaviour
     {
         StockController.Instance.InitPlayerModel(playerModel);
         WorkController.Instance.InitPlayerModel(playerModel);
+        BackpackController.Instance.InitPlayerModel(playerModel);
     }
 
 

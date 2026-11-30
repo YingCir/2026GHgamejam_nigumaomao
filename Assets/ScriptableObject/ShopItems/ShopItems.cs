@@ -18,6 +18,7 @@ public class ItemData : ScriptableObject
     public ItemType ItemType;
     public Sprite icon;
     public bool timely;
+    public bool canuse;
     [TextArea(10, 50)]
     public string text;
 
