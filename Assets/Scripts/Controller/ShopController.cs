@@ -8,6 +8,8 @@ public class ShopController : MonoBehaviour
     public static ShopController Instance { get; set; }
 
     public event UnityAction<ShopItems> OnUpdateItemDes;
+    public event UnityAction OnUpdateItemButton;
+    
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -25,12 +27,23 @@ public class ShopController : MonoBehaviour
     }
     public void UpdateItemDes(ShopItems items)
     {
+        
         OnUpdateItemDes?.Invoke(items);
     }
-
+    public void UpdateItemButton()
+    {
+        OnUpdateItemButton?.Invoke();
+    }
     public bool BuyItem(BackpackItems items)
     {
-
+        if (StockController.Instance.Money < (decimal)items.itemData.price)
+        {
+            //print($"{StockController.Instance.Money} > {(decimal)items.itemData.price}");
+            return false;
+        }
+        StockController.Instance.Money -= (decimal)items.itemData.price;
+        print(StockController.Instance.Money);
+        BackpackController.Instance.AddItem(items);
         return true;
     }
 }

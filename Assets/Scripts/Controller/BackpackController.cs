@@ -28,11 +28,7 @@ public class BackpackController : MonoBehaviour
     }
     public void InitFinished()
     {
-        AddItem();
-        AddItem();
-        AddItem();
-        AddItem();
-        AddItem();
+        
         OnInitFinished?.Invoke();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -51,11 +47,10 @@ public class BackpackController : MonoBehaviour
         playerModel.ItemSubtract(item.itemData.itemName);
         return true;
     }
-    public bool AddItem()
+    public bool AddItem(BackpackItems items)
     {
-        
-        
-        Backpack.Add(item);
+        print(items);
+        Backpack.Add(items);
         return false;
     }
     public BackpackItems GetItemData(int i)

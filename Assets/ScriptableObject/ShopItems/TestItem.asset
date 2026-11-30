@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Test
   ItemType: 0
-  icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  icon: {fileID: 3666511681661444863, guid: c8fc2ac57d00bee4f8e090870ac3da39, type: 3}
   timely: 0
   canUse: 0
   size: 2
+  price: 0
   text: hiahiahia

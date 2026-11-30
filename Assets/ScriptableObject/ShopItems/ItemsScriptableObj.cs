@@ -20,7 +20,7 @@ public class ItemData : ScriptableObject
     public bool timely;
     public bool canUse;
     public int size;
-    public decimal price;
+    public float price;
     [TextArea(10, 50)]
     public string text;
 

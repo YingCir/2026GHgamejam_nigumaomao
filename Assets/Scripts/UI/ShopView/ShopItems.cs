@@ -10,10 +10,11 @@ public class ShopItems : MonoBehaviour
     public ItemData itemData;
     public Button itemButton;
     public TMP_Text countText;
+
     public void Start()
     {
         itemButton.onClick.AddListener(itemButtonClicked);
-       
+        ShopController.Instance.OnUpdateItemButton += UpdateSelf;
         UpdateSelf();
     
 
@@ -21,7 +22,8 @@ public class ShopItems : MonoBehaviour
 
     public void UpdateSelf()
     {
-        if (itemData != null) itemTexture.sprite = itemData.icon;
+        print(itemTexture);
+        if (itemData != null && itemData.icon != null) itemTexture.sprite = itemData.icon;
         else itemTexture.sprite = null;
 
     }
@@ -30,6 +32,7 @@ public class ShopItems : MonoBehaviour
     void itemButtonClicked()
     {
         print("我被点了QAQ");
+        print(itemData);
         UpdateSelf();
         ShopController.Instance.UpdateItemDes(this);
     }
