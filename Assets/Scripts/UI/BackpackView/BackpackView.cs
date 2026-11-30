@@ -14,12 +14,10 @@ public class BackpackView : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
     void OnOpenBackpack()
     {
         backpackPanel.SetActive(true);
+        backpackPanel.GetComponent<BackpackPanel>().UpdateSelf();
     }
 }

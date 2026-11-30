@@ -22,7 +22,10 @@ public class ShopView : MonoBehaviour
     {
         if (TimeController.Instance.TrySpend(1))
         {
+
             shopPanel.SetActive(true);
+            shopPanel.GetComponent<ShopPanel>().UpdateSelf();
+            shopPanel.GetComponent<ShopPanel>().Init();
         }
     }
 }

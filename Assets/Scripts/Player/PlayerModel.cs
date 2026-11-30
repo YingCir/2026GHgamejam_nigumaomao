@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using static UnityEditor.Progress;
 
 public class PlayerModel
 {
@@ -15,7 +16,7 @@ public class PlayerModel
     decimal money = 0;
     Stock stock;
     public const int maxWorkCount = 3;
-    public const int DefaultCapacity = 10;
+    public const int DefaultCapacity = 64;
     int workCount = maxWorkCount;
     int backpackCapacity= DefaultCapacity;
     List<BackpackItems> backpack = new List<BackpackItems>();
@@ -70,8 +71,41 @@ public class PlayerModel
     }
     public BackpackItems GetItem(int i)
     {
-        if (i < backpack.Capacity) return backpack[i];
+        if (i < backpack.Count) return backpack[i];
         return null; 
+    }
+    public BackpackItems GetItem(string id)
+    {
+        for(int i = 0; i < backpack.Count; i++)
+        {
+            Debug.Log(backpack[i].itemData.itemName);
+            if (id== backpack[i].itemData.itemName)
+            {
+                Debug.Log("找到了 "+ id);
+                return backpack[i];
+            }
+        }
+        Debug.Log("没有找到 " + id);
+        return null;
+    }
+    public void ItemSubtract(string id)
+    {
+        BackpackItems dicItem = GetItem(id);
+        Debug.Log($"使用之前的 {dicItem.itemData.itemName} ,的数量为 {dicItem.count}");
+        if (dicItem == null || dicItem.count <= 0)
+        {
+            backpack.Remove(dicItem);
+            return ;
+        }
+        dicItem.count--;
+        BackpackCapacity -= dicItem.itemData.size;
+        Debug.Log($"使用之后的 {dicItem.itemData.itemName} ,的数量为 {dicItem.count}");
+        if (dicItem.count <= 0)
+        {
+            backpack.Remove(dicItem);
+            Debug.Log($"移除了 {dicItem.itemData.itemName} ,的数量为 {dicItem.count}");
+        }
+        return ;
     }
     public List<BackpackItems> Backpack
     {

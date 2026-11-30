@@ -18,7 +18,9 @@ public class ItemData : ScriptableObject
     public ItemType ItemType;
     public Sprite icon;
     public bool timely;
-    public bool canuse;
+    public bool canUse;
+    public int size;
+    public decimal price;
     [TextArea(10, 50)]
     public string text;
 

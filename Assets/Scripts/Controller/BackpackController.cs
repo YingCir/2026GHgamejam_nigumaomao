@@ -7,6 +7,8 @@ public class BackpackController : MonoBehaviour
 {
     public event UnityAction<BackpackItems> OnItemsAdd;
     public event UnityAction OnInitFinished;
+    public event UnityAction<BackpackItems> OnClickItemButton;
+    public event UnityAction OnBackpackCapacityChanged;
     public BackpackItems item ;
     public static BackpackController Instance
     {
@@ -44,9 +46,10 @@ public class BackpackController : MonoBehaviour
     }       
     // Update is called once per frame
     
-    public bool UseItem()
+    public bool UseItem(BackpackItems items)
     {
-        return false;
+        playerModel.ItemSubtract(item.itemData.itemName);
+        return true;
     }
     public bool AddItem()
     {
@@ -67,7 +70,10 @@ public class BackpackController : MonoBehaviour
     }
 
 
-
+    public void ClickItemButton(BackpackItems items)
+    {
+        OnClickItemButton?.Invoke(items);
+    }
 
     public List<BackpackItems> Backpack
     {
@@ -79,6 +85,17 @@ public class BackpackController : MonoBehaviour
         {
             playerModel.Backpack = value;
            // OnBackpackChanged?.Invoke();
+        }
+    }
+    public int BackpackCapacity
+    {
+        get { return playerModel.BackpackCapacity; }
+        set
+        {
+            if (playerModel.BackpackCapacity == value)
+                return;
+            playerModel.BackpackCapacity = value;
+            OnBackpackCapacityChanged?.Invoke();
         }
     }
 }
