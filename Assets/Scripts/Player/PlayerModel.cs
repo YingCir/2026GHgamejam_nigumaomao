@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -65,6 +67,11 @@ public class PlayerModel
             workCount = value;
             OnWorkCountChanged?.Invoke();
         }
+    }
+    public BackpackItems GetItem(int i)
+    {
+        if (i < backpack.Capacity) return backpack[i];
+        return null; 
     }
     public List<BackpackItems> Backpack
     {
