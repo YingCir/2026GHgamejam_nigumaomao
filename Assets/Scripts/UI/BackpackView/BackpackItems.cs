@@ -10,10 +10,11 @@ public class BackpackItems : MonoBehaviour
     public ItemData itemData;
     public Button itemButton;
     public TMP_Text countText;
-    public int count=0;
+    public int count = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
     {
+        if (itemButton == null) return;
         itemButton.onClick.AddListener(itemButtonClicked);
         BackpackController.Instance.OnInitFinished += Init;
         UpdateSelf();
@@ -30,7 +31,7 @@ public class BackpackItems : MonoBehaviour
     // Update is called once per frame
     public void UpdateSelf()
     {
-        if(itemData!=null) itemTexture.sprite = itemData.icon;
+        if (itemData != null) itemTexture.sprite = itemData.icon;
         else itemTexture.sprite = null;
         countText.text = count.ToString();
         if (count == 1) countText.text = "";

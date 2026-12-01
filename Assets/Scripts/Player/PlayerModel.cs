@@ -19,6 +19,7 @@ public class PlayerModel
     public const int DefaultCapacity = 64;
     int workCount = maxWorkCount;
     int backpackCapacity= DefaultCapacity;
+    int usedCapacity = 0;
     List<BackpackItems> backpack = new List<BackpackItems>();
     public int BackpackCapacity
     {
@@ -40,6 +41,17 @@ public class PlayerModel
                 return;
             money = value;
             OnMoneyChanged?.Invoke(money);
+        }
+    }
+    public int UsedCapacity
+    {
+        get { return usedCapacity; }
+        set
+        {
+            if (usedCapacity == value)
+                return;
+            usedCapacity = value;
+            OnMoneyChanged?.Invoke(usedCapacity);
         }
     }
 
@@ -78,7 +90,7 @@ public class PlayerModel
     {
         for(int i = 0; i < backpack.Count; i++)
         {
-            Debug.Log(backpack[i].itemData.itemName);
+            Debug.Log($" 现在是 {backpack[i].itemData.itemName}    我要找 {id}");
             if (id== backpack[i].itemData.itemName)
             {
                 Debug.Log("找到了 "+ id);
@@ -98,7 +110,8 @@ public class PlayerModel
             return ;
         }
         dicItem.count--;
-        BackpackCapacity -= dicItem.itemData.size;
+        usedCapacity -= dicItem.itemData.size;
+        //BackpackCapacity -= dicItem.itemData.size;
         Debug.Log($"使用之后的 {dicItem.itemData.itemName} ,的数量为 {dicItem.count}");
         if (dicItem.count <= 0)
         {

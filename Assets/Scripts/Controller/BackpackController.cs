@@ -9,7 +9,7 @@ public class BackpackController : MonoBehaviour
     public event UnityAction OnInitFinished;
     public event UnityAction<BackpackItems> OnClickItemButton;
     public event UnityAction OnBackpackCapacityChanged;
-    public BackpackItems item ;
+
     public static BackpackController Instance
     {
         get; set;
@@ -44,19 +44,21 @@ public class BackpackController : MonoBehaviour
     
     public bool UseItem(BackpackItems items)
     {
-        playerModel.ItemSubtract(item.itemData.itemName);
+        playerModel.ItemSubtract(items.itemData.itemName);
         return true;
     }
     public bool AddItem(BackpackItems items)
     {
         //print(items);
-        item.count = 1;
-        Backpack.Add(items);
-        for(int i = 0;i<Backpack.Count;i++)
+        //items.count = 1;
+        var getitem = playerModel.GetItem(items.itemData.itemName);
+        if (getitem != null)
         {
-            //BackpackItems item = ;
-            print($"{i}  cout  {Backpack[i].count}       name  {Backpack[i].itemData.itemName}");
+            getitem.count++;
         }
+        else Backpack.Add(items);
+
+        UsedCapacity += items.itemData.size;
         return false;
     }
     public BackpackItems GetItemData(int i)
@@ -97,6 +99,17 @@ public class BackpackController : MonoBehaviour
                 return;
             playerModel.BackpackCapacity = value;
             OnBackpackCapacityChanged?.Invoke();
+        }
+    }
+    public int UsedCapacity
+    {
+        get { return playerModel.UsedCapacity; }
+        set
+        {
+            if (playerModel.UsedCapacity == value)
+                return;
+            playerModel.UsedCapacity = value;
+          //  OnMoneyChanged?.Invoke(usedCapacity);
         }
     }
 }

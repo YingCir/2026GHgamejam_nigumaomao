@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 public enum ItemType 
 {
@@ -24,6 +25,11 @@ public class ItemData : ScriptableObject
     [TextArea(10, 50)]
     public string text;
 
-  //  [Header("属性")]
+    //  [Header("属性")]
 
+    public ItemData Clone()
+    {
+        // MemberwiseClone 是 C# 自带的浅拷贝魔法方法
+        return Instantiate(this);
+    }
 }

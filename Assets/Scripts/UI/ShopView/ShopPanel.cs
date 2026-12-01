@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.UI.Image;
 using Button = UnityEngine.UI.Button;
 
 public class ShopPanel : MonoBehaviour
@@ -18,7 +19,7 @@ public class ShopPanel : MonoBehaviour
     public ShopItems itemButton;
     public Transform view;
     public List<ShopItems> ShopItemsList = new List<ShopItems>();
-    public ShopItems nowItem=new ShopItems();
+    public ShopItems nowItem=null;
     public BackpackItems toBuyItems=new BackpackItems();
 
     void DefaultText()
@@ -32,7 +33,7 @@ public class ShopPanel : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        toBuyItems = gameObject.AddComponent<BackpackItems>();
+       
         closeButton.onClick.AddListener(Close);
         buyButton.onClick.AddListener(Buy);
         ShopController.Instance.OnUpdateItemDes += UpdateItemDes;
@@ -98,9 +99,12 @@ public class ShopPanel : MonoBehaviour
     void Buy()
     {
         if (nowItem == null) return;
-        
-        
-        toBuyItems.itemData = nowItem.itemData;
+        toBuyItems = Instantiate(gameObject).AddComponent<BackpackItems>();
+        var t = BackpackController.Instance.Backpack;
+        ItemData newitemdata = (ItemData)(nowItem.itemData).Clone(); ;
+        toBuyItems.itemData = newitemdata;
+        //BackpackItems itm=(BackpackItems)
+        if (toBuyItems.count == 0) toBuyItems.count = 1;
         if (ShopController.Instance.BuyItem(toBuyItems))
         {
             nowItem.itemTexture.sprite = null;

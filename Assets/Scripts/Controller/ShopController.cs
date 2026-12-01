@@ -36,7 +36,9 @@ public class ShopController : MonoBehaviour
     }
     public bool BuyItem(BackpackItems items)
     {
-        if (StockController.Instance.Money < (decimal)items.itemData.price)
+
+        
+        if (StockController.Instance.Money < (decimal)items.itemData.price || BackpackController.Instance.UsedCapacity+items.itemData.size>BackpackController.Instance.BackpackCapacity)
         {
             //print($"{StockController.Instance.Money} > {(decimal)items.itemData.price}");
             return false;

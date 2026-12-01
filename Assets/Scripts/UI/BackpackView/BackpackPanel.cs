@@ -64,22 +64,23 @@ public class BackpackPanel : MonoBehaviour
     }
     public void UpdateSelf()
     {
+        //BackpackItems items = gameObject.AddComponent<BackpackItems>();
         DefaultItemDes();
-        int capacity = 0;
+        
         for (int i=0;i<Mathf.Max(itemButtonList.Count, BackpackController.Instance.Backpack.Count);i++)
         {
 
-            BackpackItems items = new BackpackItems();
-            items.itemData = BackpackController.Instance.GetItemData(i).itemData;
-            items.count = BackpackController.Instance.GetItemData(i).count;
-            print($"{i}  cout  {items.count}       name  {items.itemData.itemName}");
+
+            BackpackItems items = BackpackController.Instance.GetItemData(i);
+            
+            //print($"{i}  cout  {items.count}       name  {items.itemData.itemName}");
             if (i >= itemButtonList.Count)
             {
                 BackpackItems newitems= Instantiate(itemButton, view.transform);
                 itemButtonList.Add(newitems);
             }
             //print(itemButtonList.Count.ToString() + "  " + i.ToString());
-            if(items.itemData==null)
+            if(items ==null || items.itemData==null)
             {
                 itemButtonList[i].gameObject.SetActive(false);
                 continue;
@@ -87,8 +88,11 @@ public class BackpackPanel : MonoBehaviour
             if (itemButtonList[i].gameObject.activeSelf == false) itemButtonList[i].gameObject.SetActive(true);
             itemButtonList[i].itemData = items.itemData;
             itemButtonList[i].count= items.count;
-            capacity += itemButtonList[i].itemData.size;
+            var a = itemButtonList[i].GetComponent<BackpackItems>();
+            a.UpdateSelf();
+            
         }
+        int capacity = BackpackController.Instance.UsedCapacity;
         Capacity.text = "容量  " + capacity.ToString() + " / " + (BackpackController.Instance.BackpackCapacity).ToString();
     }
     void UpdateItemDescribe(BackpackItems items)
