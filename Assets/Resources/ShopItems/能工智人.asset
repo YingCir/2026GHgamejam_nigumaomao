@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c8d9f6113a67ef48a8483756526b527, type: 3}
+  m_Name: "\u80FD\u5DE5\u667A\u4EBA"
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: "\u80FD\u5DE5\u667A\u4EBA"
+  ItemType: 0
+  icon: {fileID: 21300000, guid: 230a039ddeff7ed44bebf42cc359bce4, type: 3}
+  timely: 0
+  canUse: 1
+  size: 1
+  price: 400
+  unlockDay: 1
+  shopWeight: 80
+  allModeOnly: 1
+  dailyUseLimit: 0
+  runUseLimit: 0
+  effect: 10
+  text: "\u201C\u5144\u5F1F\uFF0C\u6211\u53D1\u73B0\u53BB\u642C\u4E00\u4E9B\u77F3\u5934\u5C0F\u65B9\u5757\u4F1A\u6709\u4EBA\u7ED9\u6211\u53D1\u7EB8\u201D\n\u4ECA\u5929\u6253\u5DE5\u4E0D\u518D\u662F\u56FA\u5B9A\u5DE5\u8D44\uFF0C\u6539\u4E3A\u603B\u8D44\u4EA7\u7684 1%\uFF0C\u6700\u5C11 200\u3002"
